@@ -1,0 +1,86 @@
+\subsection{A larger degree under the same risk guarantee}\label{sec:degree}
+
+\begin{cor}[Degree selection from the sample sizes]\label{cor:degree}
+For $K\ge2$ use
+\[
+ d=\left\lfloor\min\{K/2,\log(\econst n)\}\right\rfloor,\qquad
+ t=16d/K .
+\]
+When $K=1$ or $d=1$ use the proportion of sites with a positive count.
+Otherwise use \eqref{eq:estimator} with these parameters.
+This rule attains both upper bounds in Theorem~\ref{thm:risk}.
+\end{cor}
+
+\begin{proof}
+We first bound the individual monomial coefficients of $Q_d$. In fact
+every polynomial $Q(y)=\sum_{i=0}^d c_i y^i$ with $|Q|\le1$ on $[0,1]$
+satisfies
+\[
+ |c_i|\le (4d^2)^i/(2i)!.
+\]
+To see this, interpolate at $y_j=(1-\cos(j\pi/d))/2$, $0\le j\le d$.
+At argument $-u$ the $j$th Lagrange basis polynomial equals
+\[
+ (-1)^j\prod_{\ell\ne j}\frac{u+y_\ell}{|y_j-y_\ell|}.
+\]
+Its coefficients have a common weak sign. Thus the absolute coefficients
+of $Q(-u)$ are bounded term by term by those obtained from nodal values
+$(-1)^j$, namely those of $V(u)=T_d(1+2u)$. Differentiating
+$T_d(\cos\theta)=\cos(d\theta)$ twice and changing variables gives
+\[
+ u(1+u)V''+(1/2+u)V'-d^2V=0.
+\]
+Writing $V=\sum_i v_i u^i$, we get $v_0=1$ and
+$v_{i+1}/v_i=(d^2-i^2)/[(i+1)(i+1/2)]$ for $i<d$.
+Multiplication gives the asserted bound.
+
+For a falling factorial $(a)_i=a(a-1)\cdots(a-i+1)$, with $(a)_0=1$,
+the ratio in \eqref{eq:coeff} obeys
+\[
+ \frac{\binom{d-i}{j-i}}{\binom K j}
+ =\frac{(j)_i}{(K)_i}\frac{(d-i)_{j-i}}{(K-i)_{j-i}}
+ \le\frac{(j)_i}{(K)_i}2^{-(j-i)}
+ \qquad(0\le i\le j\le d\le K/2).
+\]
+Also $K^i/(K)_i\le(\econst/2)^i$. For $i>0$ the logarithm divided by
+$i$ is a left Riemann sum average for $-\log(1-u)$ on $[0,i/K]$.
+By monotonicity it is bounded by the integral average on $[0,1/2]$,
+which is $1-\log2$.
+
+Apply the coefficient bound to $Q_d$ using Lemma~\ref{lem:local}.
+Since $(j)_i=i!\binom ji$, we obtain
+\begin{align*}
+ |h_j|&\le\sum_{i=0}^j
+ \left(\frac{\econst d}{8}\right)^i
+ \frac{i!}{(2i)!}\binom ji 2^{-(j-i)}
+ \le\frac32\exp(\econst d/12),\qquad 0\le j\le d .
+\end{align*}
+Here $\binom ji\le2^j$ and $\binom{2i}{i}\ge(2/3)3^i$.
+The latter holds at $i=0,1$, and the successive ratio is
+$4-2/(i+1)\ge3$ for $i\ge1$.
+
+The bias bound \eqref{eq:bias} still applies, and $D_n/4\le d\le D_n$.
+In the standard deviation bound replace $49^d$ by
+$(3/2)\exp(\econst d/12)$. Its product with $d^\gamma$ is
+$\lesssim_A n^{1/4}$ since $\econst/12<1/4$. The previous risk argument
+now applies unchanged. In the fallback cases $D_n\le4$, so the
+positive-count proportion has bias $\lesssim_A G(1/K)\lesssim_A G(1/H)$
+and standard deviation at most $1/(2\sqrt n)$.
+\end{proof}
+
+\topic{Finite-sample tradeoff}
+The larger degree removes the factor $32$ in the logarithmic cutoff.
+It need not improve accuracy at a particular survey design.
+For example take $n=1000$, $\psi=0.6$ and $F((0,p])=\sqrt p$.
+Before projection the root mean square errors for the larger degree
+and the positive-count proportion are $0.19538$ and $0.14973$ at
+$K=12$, and $0.03631$ and $0.03670$ at $K=256$, respectively.
+The script \texttt{degree.py} computes these values from the exact
+count probabilities. With $q_j=\PP(J=j)$ the signed bias and variance
+before projection are
+\[
+ 1-\psi-\sum_j q_jh_j,\qquad
+ \frac1n\left(\sum_j q_jh_j^2-\left(\sum_j q_jh_j\right)^2\right).
+\]
+Projection can only decrease squared error. The calculation compares
+the unprojected scores and does not optimize the degree for a given law.

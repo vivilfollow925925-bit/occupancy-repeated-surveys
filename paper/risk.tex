@@ -1,0 +1,326 @@
+\section{How many sites and visits are informative?}\label{sec:risk}
+
+For $s=1,2$ define
+\[
+ \risk_s(n,K,G)=\inf_{\widehat\psi}\sup_{\mu\in\tailclass(G)}
+ \big(\EE_\mu|\widehat\psi-\psi|^s\big)^{1/s},
+ \qquad D_n=\min\{K,\log(\econst n)\},\quad H=KD_n .
+\]
+The infimum is over all estimators based on the $n$ records. Our lower
+bounds apply even if $G$ is supplied to the estimator. The notation
+$\asymp_A$ means two inequalities up to positive finite constants depending
+only on $A$, with $\lesssim_A$ for the upper inequality.
+
+\begin{theorem}[Minimax risk]\label{thm:risk}
+For every $\alpha>0$, $C\ge1$, and $G(t)=\min(1,Ct^\alpha)$, for all positive
+integers $n,K$ and $s=1,2$,
+\begin{equation}\label{eq:powerrisk}
+ \risk_s(n,K,G)\asymp_\alpha
+ \min\left\{1,\ n^{-1/2}+C H^{-\alpha}\right\}.
+\end{equation}
+More generally, if $G$ satisfies
+\begin{equation}\label{eq:doubling}
+ G(2t)\le A G(t)\qquad(t>0)
+\end{equation}
+for some finite $A\ge1$, then
+\begin{equation}\label{eq:genrisk}
+ \risk_s(n,K,G)\asymp_A
+ \min\left\{1,\ n^{-1/2}+G(1/H)\right\}.
+\end{equation}
+A single estimator depending only on $n,K$ and the observed counts achieves
+all the upper bounds.
+\end{theorem}
+
+The power envelope satisfies \eqref{eq:doubling} with $A=2^\alpha$, so it
+suffices to prove \eqref{eq:genrisk}. The two terms in that statement have
+different origins. The uncertainty in a sample proportion would remain even
+if occupied sites were detected on every visit. The second term depends on how
+much occupied mass the model permits at probabilities of order $1/H$ or
+smaller. To see how the latter scale arises, compare with the observed
+proportion of sites with a positive count. Its negative bias has magnitude
+$\int (1-p)^K\,d\nu(p)$. This bias can be of order $G(1/K)$, as shown below.
+
+\subsection{A polynomial that localizes at zero}
+
+We begin with an elementary consequence of \eqref{eq:doubling}. Put
+$\gamma=\max\{1,\log_2 A\}$. For $u,v>0$,
+\begin{equation}\label{eq:dilate}
+ G(uv)\le A\max(1,v^\gamma)G(u).
+\end{equation}
+For $v\le1$ use monotonicity, and otherwise iterate the doubling inequality
+$\lceil\log_2 v\rceil$ times. This also shows that $G(u)>0$ for every $u>0$.
+For $P$ distributed according to $F$, whenever occupancy is positive, the
+layer integral of a nonnegative random variable gives
+\begin{align}
+ \int \min\{1,(b/p)^r\}\,dF(p)
+ &\le\int_0^1 G(bu^{-1/r})\,du
+ \le \frac{Ar}{r-\gamma}G(b),\quad r>\gamma,\ b>0,\label{eq:layer}\\
+ \int \exp(-\lambda p)\,dF(p)
+ &\le\int_0^\infty \exp(-u)G(u/\lambda)\,du
+ \le A(1+\Gamma(1+\gamma))G(1/\lambda),\quad \lambda>0 .
+ \label{eq:laplace}
+\end{align}
+For the second bound one can integrate
+$\exp(-\lambda p)=\int_{\lambda p}^{\infty}\exp(-u)\,du$ first in $p$.
+Both estimates for $\nu$ follow by multiplication by $\psi$, including
+$\psi=0$. By \eqref{eq:laplace} the positive-count proportion has bias at
+most a constant times $G(1/K)$. Take $\psi=1$ and place mass $G(1/(2K))$
+at $1/(2K)$ and the rest at $1$. This example is admissible by monotonicity.
+Its bias is at least $G(1/(2K))/2\ge G(1/K)/(2A)$.
+
+The next construction replaces the factor $(1-p)^K$ controlling this bias
+by a polynomial concentrated on a shorter interval. For an integer $m\ge1$
+let $T_m$ be the Chebyshev polynomial of the first kind and put
+\[
+ B_m(y)=\frac{1-T_m(1-2y)}{2m^2y},\qquad B_m(0)=1.
+\]
+The numerator vanishes at zero, so the quotient is a polynomial of degree
+$m-1$. Indeed, for $y=\sin^2(\theta/2)$, $0<\theta\le\pi$,
+\[
+ B_m(y)=\left(\frac{\sin(m\theta/2)}{m\sin(\theta/2)}\right)^2.
+\]
+The limit at zero is one and $B_1=1$. For a polynomial $f$ denote the sum of
+the absolute values of its monomial coefficients by $\poly f$.
+
+\begin{lemma}[One polynomial for all envelopes]\label{lem:local}
+For each integer $d\ge1$ put $b_i=1+\lfloor d/2^i\rfloor$ for $i\ge1$ and
+$Q_d(y)=\prod_{i\ge1}B_{b_i}(y)$. This is a finite product after discarding
+factors equal to one. It satisfies
+\[
+ Q_d(0)=1,\qquad \deg Q_d\le d,\qquad \poly{Q_d}\le49^d.
+\]
+For every integer $r\ge1$, on $0<y\le1$,
+\begin{equation}\label{eq:kerneldecay}
+ 0\le Q_d(y)\le
+ \min\left\{1,\left(\frac{4^r}{d^2y}\right)^r\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The degrees sum to $\sum_{i\ge1}\lfloor d/2^i\rfloor\le d$. On the unit
+interval the sine formula gives $0\le B_m(y)\le\min(1,1/(m^2 y))$, since
+$|\sin(mx)|\le m|\sin x|$ by the addition formula. For the first $r$
+factors, including any equal to one, $b_i\ge d/2^r$. Bound those factors by
+$4^r/(d^2y)$ and the others by one to get \eqref{eq:kerneldecay}.
+
+The recurrence $T_{j+1}(x)=2xT_j(x)-T_{j-1}(x)$ and the submultiplicativity
+of the coefficient norm give $\poly{T_j(1-2y)}\le7^j$ by induction, starting
+from $1$ and $1-2y$, since $6+1/7\le7$. Subtracting from one, dividing by
+$2m^2$ and shifting the monomials by one degree give $\poly{B_m}\le7^m$.
+Over the indices with $b_i>1$, $\sum b_i\le2\sum(b_i-1)\le2d$. This proves
+the coefficient bound.
+\end{proof}
+
+The product permits analysis at every fixed exponent using the same
+estimator. If an exponent is prescribed, a simpler alternative is
+$Q_d=B_{1+\lfloor d/r\rfloor}^{\,r}$ for an integer $r>\gamma$.
+It has the same degree and coefficient bounds, since it is one for $d<r$
+and $r(1+\lfloor d/r\rfloor)\le2d$ otherwise. Its pointwise bound replaces
+$4^r$ in \eqref{eq:kerneldecay} by $r^2$. The proof below uses the product in
+Lemma~\ref{lem:local}.
+
+\subsection{Count scores and the upper bound}
+
+For $K=1$ use the positive-count proportion. Its risk is at most one, and $G(1/H)=G(1)=1$. Take $K\ge2$ and set
+\begin{equation}\label{eq:tuning}
+ d=\max\left\{1,\left\lfloor
+       \min\left(\frac K2,\frac{\log(\econst n)}{32}\right)
+       \right\rfloor\right\},
+ \qquad t=\frac{16d}{K}.
+\end{equation}
+Here $1\le d\le K/2$ and $D_n/64\le d\le D_n$. The floor changes an argument
+at least one by a factor of at most two, and the outer maximum handles a
+smaller argument. We first analyze the bias for \emph{any} integer
+$1\le d\le K/2$ with $t=16d/K$.
+
+Write the degree-at-most-$K$ polynomial $R$ in the Bernstein basis of
+order $K$,
+\begin{equation}\label{eq:kernel}
+ R(p)=(1-p)^{K-d}Q_d(p/t)
+     =\sum_{j=0}^K h_j\binom K j p^j(1-p)^{K-j}.
+\end{equation}
+Thus $\EE[h_J\mid P=p]=R(p)$. The proposed estimate is
+\begin{equation}\label{eq:estimator}
+ \widehat\psi=\left[1-\frac1n\sum_{i=1}^n h_{J_i}\right]_{[0,1]},
+\end{equation}
+where brackets denote projection onto the interval. In particular $h_0=1$.
+If $Q_d(y)=\sum_{i=0}^d c_i y^i$, multiplying its $i$th term by
+$(p+1-p)^{d-i}$ gives
+\begin{equation}\label{eq:coeff}
+ h_j=\sum_{i=0}^{j}c_i t^{-i}\frac{\binom{d-i}{j-i}}{\binom K j}
+ \quad(0\le j\le d),\qquad
+ h_j=0\quad(d<j\le K).
+\end{equation}
+Hence only the counts $1,\ldots,d$ are corrected relative to the proportion
+with positive counts. For $0\le i\le j\le d$ the ratio of binomial
+coefficients in \eqref{eq:coeff} is at most
+\[
+ \frac{\binom{K-i}{j-i}}{\binom K j}
+   =\prod_{\ell=0}^{i-1}\frac{j-\ell}{K-\ell}\le (d/K)^i .
+\]
+The empty product is one. Since $t=16d/K$, we get $\max_j|h_j|\le49^d$.
+
+\topic{Bias before projection}
+Because $R(0)=1$, the bias of the unprojected estimate is
+$-\int R\,d\nu$. For $0<p\le\min(t,1)$, use \eqref{eq:kerneldecay} with
+$r=\lfloor\gamma\rfloor+1$. It bounds $|R|$ by the integrand on the left of
+\eqref{eq:layer} for $b=4^rt/d^2=16\cdot4^r/(Kd)$. Therefore the contribution
+is at most a constant depending only on $A$ times
+\[
+ B=G(1/(Kd)).
+\]
+This use of $r$ is confined to the proof. For $p>t$ put $u=p/t>1$. The degree
+and coefficient bounds give
+\[
+ |R(p)|\le\exp(-Kp/2)\,49^d u^d\le\exp(-Kp/4),
+\]
+since $Kp/4=4du$ and $4u-\log u\ge4>\log49$. The region is empty if $t\ge1$.
+Otherwise $\exp(-Kp/4)\le\exp(-2d)\exp(-Kp/8)$ there. Equations
+\eqref{eq:laplace} and \eqref{eq:dilate} bound the integral on this region by
+a constant times $\exp(-2d)G(8/K)\lesssim_A\exp(-2d)d^\gamma B
+\lesssim_A B$. We have proved
+\begin{equation}\label{eq:bias}
+ \left|\int R\,d\nu\right|\lesssim_A G(1/(Kd)).
+\end{equation}
+
+\topic{Sampling error before projection}
+A bound using the maximum score alone would lose precision where the
+$n^{-1/2}$ term dominates. Instead separate the event $J=0$, where the score is
+exactly one, from the few positive counts with nonzero score. If $p>2d/K$,
+then
+\[
+ \PP(J\le d\mid P=p)\le \exp(-Kp/8).
+\]
+Indeed, apply Markov's inequality to $2^{-J}$ at $J\le Kp/2$ to get
+$2^{Kp/2}(1-p/2)^K\le\exp(-(1-\log 2)Kp/2)$. The zero atom cannot contribute
+a positive count. Splitting the remaining integral at $2d/K$ gives
+\begin{align*}
+ \PP(1\le J\le d)
+ &\le \psi G(2d/K)+\int\exp(-Kp/8)\,d\nu(p)\\
+ &\lesssim_A G(2d/K)+G(8/K)\lesssim_A d^{2\gamma}B .
+\end{align*}
+Thus independence of sites and the second moment of $h_J$ bound the standard
+deviation by
+\[
+ n^{-1/2}\left(1+c_A49^d d^\gamma\sqrt B\right).
+\]
+At the choice \eqref{eq:tuning}, $49^d d^\gamma\lesssim_A n^{1/4}$ because
+$\log(49)/32<1/4$ and the remaining logarithmic factor is dominated by any
+positive power of $n$. Now $2n^{-1/4}\sqrt B\le n^{-1/2}+B$.
+By \eqref{eq:dilate} and $d\ge D_n/64$, $B\lesssim_A G(1/H)$.
+Combining this with \eqref{eq:bias} proves the root mean square bound. Projection
+cannot increase the error and ensures an upper bound of one. The mean absolute
+bound follows by Cauchy--Schwarz.
+
+\subsection{A pair with matched moments}
+
+The following elementary interpolation construction is useful for both lower
+bounds and the exact threshold calculation. For $0<u<1$ and integer $k\ge1$
+define
+\[
+ \Delta_k(u)=\sech^2(k\atanh\sqrt u).
+\]
+\begin{lemma}[A pair on a separated interval]\label{lem:pair}
+Let $0<a<b\le1$. There are two probability measures on $\{0\}\cup[a,b]$
+that agree in moments of degrees $1$ through $k$, with occupancies
+$1$ and $1-\Delta_k(a/b)$. Their combined positive supports contain $k+1$
+distinct points.
+\end{lemma}
+\begin{proof}
+Set $x(p)=(b+a-2p)/(b-a)$ and
+\[
+ p_j=\tfrac12\{a+b-(b-a)\cos(j\pi/k)\},\qquad
+ \ell_j=\prod_{i\ne j}\frac{-p_i}{p_j-p_i}\qquad (0\le j\le k).
+\]
+The nodes increase from $a$ to $b$. The sign of $\ell_j$ is $(-1)^j$.
+For each polynomial $f$ of degree at most $k$, Lagrange interpolation at
+zero yields $f(0)=\sum_{j=0}^k\ell_j f(p_j)$. Taking $f=1$ and
+$f=T_k\circ x$ gives
+\[
+ \sum_j\ell_j=1,\qquad
+ \sum_j|\ell_j|=T_k(x(0))=c,\qquad
+ c=\cosh(2k\atanh\sqrt{a/b}).
+\]
+The last equality uses $\cosh(2\atanh v)=(1+v^2)/(1-v^2)$ and the
+Chebyshev recurrence. With $S=(1+c)/2$, take
+\[
+ \mu_+=\frac{1}{S}\sum_{j\ {\rm even}}\ell_j\delta_{p_j},
+ \qquad
+ \mu_-=\frac1S\left(\delta_0-\sum_{j\ {\rm odd}}\ell_j\delta_{p_j}\right).
+\]
+Both have mass one, and their difference integrates every such $f$ to zero.
+Their gap in occupancy is $1/S=\Delta_k(a/b)$.
+\end{proof}
+
+\subsection{Lower bounds at two scales}
+
+We prove the mean absolute lower bound, which suffices for both losses.
+For any two models with occupancy gap $\Delta$ and total variation $v$
+between their sample distributions, the worst mean absolute error is at
+least $\Delta(1-v)/2$. To see this, sum the two absolute losses over the
+pointwise minimum of the sample probabilities, whose mass is $1-v$, and
+use the triangle inequality. This argument also holds after averaging over
+randomization of an estimator.
+
+\topic{The number of sites}
+Take $F=\delta_1$ for both models and choose $\psi=1/2$ and
+$\psi=1/2+1/(8\sqrt n)$. Observing a site now amounts to observing a single
+Bernoulli variable. The likelihood ratio of the second sample law against
+the first has second moment $(1+1/(16n))^n$ by independence. Its variance
+is less than one, so Cauchy--Schwarz bounds total variation by $1/2$. This
+gives a constant times $n^{-1/2}$.
+
+\topic{Rare detections}
+Use a different degree for this construction,
+\begin{equation}\label{eq:hardpair}
+ d=\min\{K,\lceil\log(\econst n)\rceil\},\qquad
+ b=\frac{d}{32\econst K},\qquad a=\frac{b}{4d^2}.
+\end{equation}
+Thus $D_n\le d\le2D_n$. Apply Lemma~\ref{lem:pair} at degree $d$.
+Convexity of $\atanh$ on $[0,1)$ yields
+$d\atanh(1/(2d))\le\atanh(1/2)$, so the gap is at least $3/4$.
+Replace each measure by
+\[
+ \widetilde\mu_\pm=w\mu_\pm+(1-w)\delta_1,\qquad w=G(a).
+\]
+To verify the \emph{conditional} restriction on detectability, let
+$\lambda$ be the resulting mass on $[a,b]$ for either model. The fraction
+of occupied sites in that interval is $\lambda/(1-w+\lambda)\le w$
+because $\lambda\le w$. The denominator is positive, also when $w=1$,
+since both original occupancies are strictly positive. There is no positive
+mass below $a$ and there is no further mass until $1$. Monotonicity of $G$
+proves admissibility. The gap is at least $3w/4$, and
+$w\gtrsim_A G(1/H)$ by \eqref{eq:dilate} since $a=1/(128\econst Kd)$.
+
+The first $d$ moments agree. All higher moment differences of order $j$ are
+bounded in magnitude by $2b^j$, since the common component at $1$ cancels.
+Total variation for one count equals half the coefficient norm of the
+difference between the two generating functions. By \eqref{eq:moments} and
+$\poly{(z-1)^j}=2^j$, it is bounded above by
+\begin{equation}\label{eq:TV}
+ \sum_{j=d+1}^K\binom K j(2b)^j
+ \le \sum_{j>d}(2\econst Kb/j)^j
+ \le 16^{-d}/15 .
+\end{equation}
+Here $\binom K j\le(\econst K/j)^j$ follows by comparing the $j$th term of
+$(1+j/K)^K$ with $\exp(j)$. The first sum is zero when $d=K$. Otherwise the
+product total variation is at most $n16^{-d}/15\le1/15$, using a telescoping
+sum of the $n$ product measures with one factor replaced at a time. The same
+bound holds for full histories by conditional uniformity. The two-point
+argument gives the second lower bound. Taking the maximum of the two lower
+bounds completes the proof of Theorem~\ref{thm:risk}.
+
+\begin{cor}[Exact count law]\label{cor:powerdiam}
+Under \eqref{eq:doubling},
+\[
+ W_K(\tailclass(G))\asymp_A G(K^{-2}).
+\]
+For the power class this is $\asymp_\alpha\min(1,CK^{-2\alpha})$.
+\end{cor}
+\begin{proof}
+When $K\ge2$ use $d=\lfloor K/2\rfloor$ in \eqref{eq:bias}. The count laws
+agree, so $1-\EE h_J$ has the same value under both models. Adding the two
+bias bounds and using \eqref{eq:dilate} gives the upper bound. For $K=1$
+use $G(1)=1$. For the lower bound use $d=K$ in \eqref{eq:hardpair} regardless
+of $n$. The two count laws coincide exactly and the occupancy gap is at least
+$(3/4)G(1/(128\econst K^2))$.
+\end{proof}

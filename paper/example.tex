@@ -1,0 +1,58 @@
+\section{A three-visit illustration}\label{sec:example}
+
+\topic{Reduction to counts}
+We use the repeated mallard counts in the \texttt{mallard.y} matrix of
+\texttt{unmarked} version 1.5.2 \cite{unmarked,kery,fiske}. There are 239 rows and three survey columns. We exclude the 48 rows containing at least one of the 58 missing values. For each of the remaining 191 records, a strictly positive count becomes a detection. Missing values are never coded as zeros. The resulting histories, in survey order, are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+History&000&001&010&011&100&101&110&111\\
+\midrule
+Number of sites&152&3&5&1&3&4&8&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+This illustration concerns the complete records. It gives neither an estimate for every row regardless of missingness nor a census of a geographical region. The conditional binomial assumption ignores visit effects. The model also assumes independent sites, no false positives and a closed occupancy state during the three visits. These conditions are substantive.
+
+One diagnostic uses the uniformity of histories given their count. Conditional on the numbers of sites with counts one and two, the three patterns in each group are equally likely under the model. Summing the two Pearson statistics gives $6.41958$. Enumeration of the two independent multinomial tables, of sizes 11 and 13, gives an upper-tail probability about $0.162$. This diagnostic does not establish the model assumptions. In particular it cannot establish independence across sites or the absence of false positives.
+
+\topic{Identification if these frequencies were exact}
+The numbers of sites with zero through three detections are $(152,11,13,15)$. Thus 39 sites were positive at least once, about $20.42\%$. Substituting these empirical frequencies into the factorial moment relations gives
+\[
+ x=82/573,\qquad y=58/573,\qquad z=15/191.
+\]
+For $a=0.10$ the two pairs in Corollary~\ref{cor:three} have valid weights, with $s=13/24$ and $t=(z-ay)/(y-ax)$. If all occupied sites have detection probability at least $0.10$ on one visit, the plug-in range for occupancy is $[0.22043,0.32694]$. The conditional fraction of occupied sites among zero histories in \eqref{eq:conditional} ranges from about $0.0204$ to $0.1542$. These are population fractions obtained by treating the empirical law as fixed. No particular zero record is classified.
+
+The next table shows sensitivity to both the threshold and the fraction of exceptions. The plug-in columns give infima and suprema using the empirical count law. A parenthesis means a supremum that is approached but not attained. The last two columns include sampling uncertainty using the procedure below. Values are rounded to four decimal places for display.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Plug-in range}&\multicolumn{2}{c}{95\% outer interval}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$a$&$\eta$&Occupancy&Given zero&Occupancy&Given zero\\
+\midrule
+.05&0&$[.2204,.4535]$&$[.0204,.3133]$&$[.1402,1]$&$[.0015,1]$\\
+.10&0&$[.2204,.3269]$&$[.0204,.1542]$&$[.1402,.6896]$&$[.0015,.5672]$\\
+.10&.10&$[.2204,.3633)$&$[.0204,.1999)$&$[.1402,.7662]$&$[.0015,.6741]$\\
+.20&0&$[.2204,.2634]$&$[.0204,.0744]$&$[.1402,.4653]$&$[.0015,.2544]$\\
+.40&0&$[.2204,.2307]$&$[.0204,.0333]$&$[.1402,.3512]$&$[.0015,.0954]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A simultaneous probability box}
+For sampling uncertainty, factor the four count probabilities into three binomial splits with parameters
+\[
+ u=\PP(J>0),\quad v=\PP(J=1\mid J>0),\quad
+ w=\PP(J=3\mid J\ge2).
+\]
+The observed numerators and denominators are $39/191$, $11/39$ and $15/28$. For each split use the two-sided Clopper--Pearson interval \cite{cp} with each tail probability $1/120$, conditional on its denominator. For a zero denominator use the full unit interval and allow an arbitrary value of the corresponding conditional parameter. The union bound gives coverage of the whole box at least $1-6/120=0.95$. Independence of these three intervals is unnecessary. The accompanying script computes the endpoints by binomial inversion with integer comparisons, rounding outward on a grid of spacing $2^{-32}$.
+
+For any point of the box set
+\[
+ (q_0,q_1,q_2,q_3)=(1-u,uv,u(1-v)(1-w),u(1-v)w).
+\]
+For each fixed $s,t$ the two expressions in \eqref{eq:trialbounds} are linear in $q$, so their extrema on this box occur at vertices by separate affinity. Use the smallest lower expression over the eight vertices, then maximize that bound over $s\in\{0.01,0.02,\ldots,1\}$. For the upper expression divided by $1-\eta$, first maximize over vertices, then minimize over $t$ in the same grid restricted to $t\ge a$. Intersect with $[0,1]$ and use $\psi\ge u$ as well. Each certificate holds at every true law in the box satisfying the specified threshold assumption, so choosing among them requires no further coverage adjustment.
+
+For the fraction given a zero record apply the same vertex calculations after replacing each bound $b$ by $(b-u)/(1-u)$. The ratio is linear fractional in each variable separately, with positive denominator on the box in this example. The extrema are again attained at vertices. Use the full unit interval for this target if a box includes $u=1$. The claim for the conditional target concerns only models with $q_0>0$. This outer procedure uses the inequalities in \eqref{eq:trialbounds} even at box vertices that fail the moment constraints. It is conservative. Sampling uncertainty can be much larger than the ambiguity at the empirical law.

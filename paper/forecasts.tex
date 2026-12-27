@@ -1,0 +1,220 @@
+\section{Prediction at every longer horizon}\label{sec:forecast}
+
+Write $T_N=\EE[1-(1-P)^N]$ and $T_\infty=\psi$. One interpretation is
+the chance of at least one detection in a new survey at a random site.
+Another is pass@$N$ on a random task. In both interpretations the $n$
+units are independent draws from one population, with independent attempts
+at a fixed probability within each unit. The latter condition rules out
+adaptation or learning across attempts. For $1\le N\le K$, the indicator
+of a success among the first $N$ visits gives a bounded unbiased score.
+Given a count $j$, its conditional mean is
+$1-\binom{K-j}N/\binom KN$. We consider extrapolation.
+
+\begin{theorem}[Longer surveys]\label{thm:forecast}
+Suppose \eqref{eq:doubling} holds. Write $\mathcal N=\{K+1,K+2,\ldots\}\cup\{\infty\}$
+and $x_N=H/N$, with $x_\infty=0$. For absolute constants $0<c<C_0$ and
+each $N\in\mathcal N$, the minimax risk $\risk_{s,N}$ defined as in
+Theorem~\ref{thm:risk} with target $T_N$ satisfies, for $s=1,2$,
+\begin{equation}\label{eq:allrisk}
+ n^{-1/2}+G(1/H)\exp(-C_0 x_N)
+ \ \lesssim_A\ \risk_{s,N}\ \lesssim_A\
+ n^{-1/2}+G(1/H)\exp(-c x_N).
+\end{equation}
+There is a family of estimates independent of $G$ such that
+\begin{equation}\label{eq:weighted}
+ \sup_{\mu\in\tailclass(G)}
+ \EE_\mu\left[\sup_{N\in\mathcal N}
+ \left(\frac{|\widehat T_N-T_N|}
+ {n^{-1/2}+G(1/H)\exp(-c x_N)}\right)^2\right]\lesssim_A1 .
+\end{equation}
+The worst diameter $W_{K,N}$ for $T_N$ with an exact count law satisfies
+\[
+ G(K^{-2})\exp(-C_0K^2/N)\ \lesssim_A\ W_{K,N}\
+ \lesssim_A\ G(K^{-2})\exp(-cK^2/N).
+\]
+\end{theorem}
+
+In particular, for each fixed $\kappa>0$, when $N>K$ and $N\ge\kappa H$,
+the rate is the occupancy rate up to constants depending on $A,\kappa$.
+For shorter extrapolations the exponent constants in the bounds can
+differ. The results for $G=1$ recover the exponential scales of
+\cite{zhang} up to constants. The factor $G(1/H)$ measures the improvement
+from restricting the low tail. The normalization in \eqref{eq:weighted}
+is for risk analysis. It requires knowledge of $G$ to evaluate.
+
+\subsection{A filtered approximation}
+
+Take $K\ge2$ and first take any integer $1\le d\le K/2$.
+Write $\tau=\min(1,16d/K)$, $u=Kd/N$ and $m=N-K+d$ for finite $N>K$.
+We approximate $(1-p)^N$ by $(1-p)^{K-d}Q(p/\tau)$, matching the value
+at zero exactly. The following construction combines a smooth frequency
+cutoff with the endpoint correction of Lemma~\ref{lem:local}.
+
+\begin{lemma}\label{lem:filter}
+There is a polynomial $Q$ of degree at most $d$ with $Q(0)=1$ and
+$\poly Q\le2\cdot49^d$ such that, for every integer $r\ge1$,
+\begin{equation}\label{eq:filter}
+ |(1-\tau y)^m-Q(y)|\le C_r\exp(-c_1u)(1+d^2y)^{-r}
+ \qquad (0\le y\le1)
+\end{equation}
+with an absolute $c_1>0$. The constants $C_r$ depend only on $r$.
+\end{lemma}
+\begin{proof}
+Fix an even smooth function $\phi$ between zero and one, equal to one on
+$[-1/2,1/2]$ and zero outside $[-1,1]$. For instance, put
+$f(v)=\exp(-1/v)$ for $v>0$, zero otherwise, and take
+$\phi(v)=f(1-|v|)/(f(1-|v|)+f(|v|-1/2))$.
+Let $Z$ be a sum of $m$ independent steps, each taking values $1,-1$
+with probability $\tau/4$ each and zero otherwise. With
+$\theta=2\arcsin\sqrt y$,
+\[
+ \EE\cos(Z\theta)=(1-\tau y)^m,\qquad
+ q(y)=\EE[\phi(Z/d)\cos(Z\theta)].
+\]
+Because $\cos(Z\theta)$ is the Chebyshev polynomial of degree $|Z|$ evaluated at $1-2y$, the cutoff gives degree at most $d$ and $\poly q\le7^d$ by the recurrence
+used above. Let $\epsilon=1-q(0)$. The uniform error of $q$ is at most
+$\epsilon$. Since the variance of $Z$ is $m\tau/2$, Bernstein's inequality
+for bounded independent summands yields
+\[
+ 0\le\epsilon\le\PP(|Z|\ge d/2)
+ \le2\exp\left(-\frac{d^2}{4(m\tau+d/3)}\right)
+ \le2\exp(-u/66).
+\]
+Indeed $m\tau\le16Nd/K$ and $N>K$.
+
+We also need decay with $y$. Use the convention
+$\phi(v)=\int_{\RR}\widehat\phi(z)\exp(\mathrm i zv)\,dz$.
+The transform decreases faster than any inverse power by repeated
+integration by parts. Fourier inversion and symmetry give
+\[
+ q(y)=\int_{\RR}\widehat\phi(z)
+ \left(1-\tau\sin^2\big((\theta+z/d)/2\big)\right)^m\,dz.
+\]
+If $|z|\le d\sqrt y$, the sine has absolute value at least $\sqrt y/2$
+by the Lipschitz bound. On the complement integrate the tail of
+$|\widehat\phi|$. Thus
+\[
+ |q(y)|\le C\exp(-m\tau y/4)+C_r(1+d^2y)^{-2r}.
+\]
+The first term also bounds $(1-\tau y)^m$ up to an absolute factor.
+When $N\ge2K$, $m\tau\ge Nd/(2K)=d^2/(2u)$. Hence the last display
+bounds the approximation error up to a constant depending on $r$ by
+$(1+u)^{2r}(1+d^2y)^{-2r}$. Taking the geometric mean with the uniform
+error bound and absorbing $(1+u)^r$ into the exponential gives
+\eqref{eq:filter} for $q$, for instance with $c_1=1/300$.
+When $N<2K$, use $d<2u$ and absorb $(1+4u^2)^r$ directly in the uniform
+bound. Finally put $Q=q+\epsilon Q_d$. This gives $Q(0)=1$ and the stated
+norm bound. Equation~\eqref{eq:kerneldecay} bounds the correction by the
+same right side after increasing $C_r$.
+\end{proof}
+
+\subsection{From the approximation to simultaneous risk}
+
+For finite $N$ use \eqref{eq:coeff} with $(Q,\tau)$ in place of $(Q_d,t)$
+to form scores $h_{N,j}$, and use \eqref{eq:estimator} with those scores
+to estimate $T_N$. At infinity use $Q_d$ with scale $\tau$. This caps the scale in \eqref{eq:kernel} at one, changing the occupancy score when $16d/K>1$ in general. All the scores
+equal one at zero, vanish above $d$ and are bounded in absolute value by
+$2\cdot49^d$ since $\tau\ge d/K$.
+
+For $p\le\tau$, the error in approximating $(1-p)^N$ is bounded by
+\eqref{eq:filter} after multiplication by $(1-p)^{K-d}$. The error is
+zero at the atom. At infinity use \eqref{eq:kerneldecay} on positive $p$.
+Integrate on the positive component using \eqref{eq:layer} with $r>\gamma$
+and $\tau/d^2\le16/(Kd)$. If $p>\tau$, then $\tau=16d/K<1$. The large-$p$
+calculation preceding \eqref{eq:bias}, including the target term, bounds
+the error there by $3\exp(-Kp/4)$. Its integral is at most a constant times
+$\exp(-2d)d^\gamma G(1/(Kd))$. As $u\le d$ at every horizon, the absolute
+bias before projection is bounded by
+\begin{equation}\label{eq:forecastbias}
+ C_A\exp(-c_1 Kd/N)G(1/(Kd)).
+\end{equation}
+For an exact count law take $d=\lfloor K/2\rfloor$. The score expectation
+is known, so adding the two bias bounds gives the diameter upper bound.
+
+For sampled counts take \eqref{eq:tuning}. Write $B_*=G(1/H)$ and let
+$\Delta_j$ be the empirical frequency of count $j$ minus its probability.
+All unprojected estimates differ from their expectations by at most
+\[
+ V=|\Delta_0|+2\cdot49^d\sum_{j=1}^d|\Delta_j|.
+\]
+Cauchy--Schwarz and the low-count bound in Section~\ref{sec:risk} give
+\begin{align*}
+ \|V\|_2
+ &\le n^{-1/2}\left(1+2\cdot49^d\sqrt{d\,\PP(1\le J\le d)}\right)\\
+ &\lesssim_A n^{-1/2}+n^{-3/10}\sqrt{B_*}
+ \lesssim n^{-1/2}+n^{-1/10} B_*.
+\end{align*}
+Here $49^d d^{\gamma+1/2}\lesssim_A n^{1/5}$ since $\log(49)/32<1/5$.
+Since $D_n\le\log(\econst n)$, $x_N\le D_n$ and $d\ge D_n/64$, one
+may take $c=1/20000$ in the upper bounds. In particular
+$\|V\|_2\lesssim_A n^{-1/2}+\exp(-cD_n) B_*$, which controls the smallest
+denominator in \eqref{eq:weighted}. Using \eqref{eq:forecastbias} and
+projection gives \eqref{eq:weighted}, and hence both marginal upper bounds.
+When $K=1$ the stated upper bounds follow from $G(1)=1$ and $x_N\le1$
+using the constant estimate zero.
+
+\subsection{A probability representation for the lower bound}
+
+Use the pair in Lemma~\ref{lem:pair} with degree $d$ and endpoints from
+\eqref{eq:hardpair}. For exact count laws set $d=K$ instead, changing
+$b,a$ accordingly. Write $L=Kd$. Let $Y_j$ be independent geometric
+variables with success probabilities $p_j$ at the nodes of the lemma,
+supported on $1,2,\ldots$. For $N$ finite the gap between the two
+predictions before adding the common mass at one is
+\begin{equation}\label{eq:wait}
+ \frac{1-\sum_{j=0}^d\ell_j(1-p_j)^N}{S}
+ =\frac1S\PP\left(\sum_{j=0}^dY_j\le N\right).
+\end{equation}
+The identity is a form of Sylvester interpolation \cite{nica}.
+Indeed the generating function of the numerators is
+\[
+ \frac1{1-z}-\sum_j\frac{\ell_j}{1-(1-p_j)z}
+ =\frac1{1-z}\prod_j\frac{p_j z}{1-(1-p_j)z}.
+\]
+After multiplying the left side by its common denominator, the polynomial
+has degree at most $d+1$. The coefficients of orders zero through $d$
+vanish by interpolation. Evaluating at $z=1$ gives the remaining
+coefficient $\prod_j p_j$. The product on the right generates the
+probabilities of the sum, with the extra factor $1/(1-z)$ taking
+cumulative sums.
+
+We bound this probability from below uniformly for all $N>K$. The nodes obey
+\[
+ p_j=a+(b-a)\sin^2(j\pi/(2d))
+ \ge\frac{1+3j^2}{128\econst L}\ge\frac{(j+1)^2}{256\econst L}.
+\]
+Set $\lambda=\min(1,N/L)$ and $J_*=1+\lceil1024\econst/\lambda\rceil$.
+The expected waiting time from indices $j\ge J_*$ is at most
+$128\econst L/(J_*-1)\le N/8$ by summing $j^{-2}$. Thus these terms use
+at most $N/2$ trials with probability at least $1/2$.
+
+If $N\ge4J_*$, require each existing index $j<J_*$ to use at most
+$M=\lfloor N/(2J_*)\rfloor$ trials. Since $M\ge N/(4J_*)$,
+\[
+ M p_j\ge\frac{\lambda(j+1)^2}{1024\econst J_*}
+ \ge \frac{(j+1)^2}{2J_*^2}.
+\]
+Its probability of meeting this requirement is at least
+$1-\exp(-M p_j)\ge(j+1)^2/(4J_*^2)$.
+If $N<4J_*$, then $d^2\le L\le N/\lambda<4J_*/\lambda<J_*^2$.
+There are at most $J_*$ terms, and $d+1\le K+1\le N$. Require them all
+to equal one. Here $p_j\ge\lambda(j+1)^2/(1024\econst J_*)$, so the same
+individual lower bounds hold. By independence, in both cases the probability
+in \eqref{eq:wait} is at least
+\[
+ \tfrac12\,4^{-J_*}\left(\frac{J_*!}{J_*^{J_*}}\right)^2
+ \ge \tfrac12(4\econst^2)^{-J_*}.
+\]
+The factorial bound follows by integrating $\log t$ up to $J_*$. At
+infinity the probability is one.
+
+For sampled counts $J_*\le 2+1024\econst+2048\econst H/N$, using $L\le 2H$.
+For exact count laws the same inequality holds with $K^2$ in place of $H$.
+Thus one may take $C_0=20000$ since $2048\econst\log(4\econst^2)<20000$.
+Finally $1/S\ge3/4$ and the common component at one multiplies the gap
+by $w=G(a)\gtrsim_A G(1/L)$. For sampled counts $H\le L\le2H$, with
+the same total variation bound \eqref{eq:TV}. The Bernoulli submodel has
+$T_N=\psi$ at all horizons. Combining the two lower bounds as in
+Theorem~\ref{thm:risk} proves \eqref{eq:allrisk}. For exact laws $L=K^2$
+and the counts agree in distribution. This finishes the diameter lower
+bound as well.

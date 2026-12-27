@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\input{../eureka.tex}
+\newcommand{\shorttitle}{Occupancy under heterogeneous detection}
+\newcommand{\seriesname}{Ecological statistics}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\poly}[1]{\lVert #1\rVert_{\rm coef}}
+\newcommand{\tailclass}{\mathcal M}
+\newcommand{\econst}{\mathrm e}
+\hypersetup{pdftitle={Occupancy from repeated surveys under heterogeneous detection}}
+\begin{document}
+\paperheading{ECOLOGICAL STATISTICS}{Occupancy from repeated surveys\\under heterogeneous detection}
+\begin{summary}
+How accurately can repeated surveys distinguish absence from low detectability?
+At each of $n$ independent sites, the number of detections in $K$ visits is
+conditionally binomial. Absence corresponds to a zero detection probability.
+If at most a fraction $Ct^\alpha$ of occupied sites have detection probability
+at most $t$ for every $t>0$, the minimax mean absolute and root mean square
+errors for occupancy are both of order
+$\min\{1,n^{-1/2}+C[K\min(K,\log(\econst n))]^{-\alpha}\}$.
+A single estimator attains these rates without knowing $C$ or $\alpha$.
+It uses products of localized polynomials and assigns a correction only to
+small positive counts. We derive a balanced allocation of visits and extend the risk analysis to prediction at every horizon $N>K$. With $H=K\min(K,\log(\econst n))$, the prediction bounds replace the tail term by $\min(1,CH^{-\alpha})\exp(-cH/N)$, with different absolute constants $c>0$ in the upper and lower bounds. A second analysis assumes that at most a fraction
+$\eta$ of occupied sites fall below a specified detection probability $a$.
+The supremum of the occupancy difference between observationally equivalent
+models is $\eta+(1-\eta)\sech^2(K\atanh\sqrt a)$.
+We characterize endpoint attainment for count laws compatible with the hard
+threshold and illustrate the distinction between identification and sampling
+uncertainty with repeated mallard counts.
+\end{summary}
+
+\input{model}
+\input{background}
+\input{risk}
+\input{degree}
+\input{design}
+\input{forecasts}
+\input{identify}
+\input{example}
+\input{checks}
+\input{references}
+\end{document}

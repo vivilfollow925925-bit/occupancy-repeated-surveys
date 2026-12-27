@@ -1,0 +1,76 @@
+\section{Connections with earlier work}\label{sec:background}
+
+\topic{Survey design and heterogeneity}
+The allocation of visits across sites is a central design question in
+occupancy studies \cite{design}. Royle \cite{royle} studied the same
+zero-inflated binomial mixture structure used here, including the difficulty
+of distinguishing models with different occupancies. Related difficulties
+arise in closed-population capture studies \cite{link}. In those studies
+individuals with no detections are generally missing from the record. In a
+site survey the number of sites with no detections is known.
+
+To relate the experiments, let $d(p)=1-(1-p)^K$. Conditional on any detection,
+the mixing measure of the zero-truncated binomial counts is
+$d(p)\,d\nu(p)/(1-q_0)$ when $q_0<1$. This reweighting preserves the positive
+support. If $\theta$ denotes the odds of no detections at an occupied site,
+then $\psi=(1-q_0)(1+\theta)$. Thus sharp lower bounds on these odds in
+the truncated model \cite{mao07} are directly relevant to occupancy. Mao's
+support-index criterion \cite[Proposition 1]{mao08} corresponds to the
+boundary calculation in Section~\ref{sec:ident}. Johndrow, Lum and
+Manrique-Vallier \cite{observable} study estimation of the observable
+population above a detection threshold. Our target includes the sites below
+the threshold, and we bound their fraction among occupied sites.
+
+\topic{Moment constraints and separated support}
+Extremal measures with given moments are classical. On $[a,1]$ the endpoints
+of \eqref{eq:mass} can be viewed as extrema of $\int p^{-1}\,d\sigma(p)$ for
+$d\sigma=p\,d\rho$ with given moments through degree $K-1$. This is the
+setting of principal representations \cite[Lemma 2.1]{dette}. Wu and Yang
+\cite[Appendix A, equation (53)]{wu} maximize a difference in zero masses for
+measures supported on zero and a positive interval with matched moments and
+a prescribed common mean. We let the common mean vary when computing the
+worst diameter. The hard-threshold argument uses standard polynomial
+interpolation. The soft-threshold calculation additionally requires
+certificates on the excluded interval and a construction that keeps the
+positive moments fixed while adding mass near zero. The restriction to
+strictly positive detectability determines whether the supremum is achieved.
+
+\topic{Learning a mixture and learning an atom}
+The count experiment also arises in learning populations of Bernoulli
+parameters. Vinayak et al.\ \cite{vinayak} study estimation of the full
+mixing distribution under earth mover's distance. Moving mass from zero to
+an arbitrarily small positive value costs arbitrarily little in that metric
+while changing occupancy by the entire moved mass. Lee and Kennedy
+\cite{lee} study pointwise estimation of a smooth mixing density. Our target
+is the mass outside a specified atom, and the remaining measure itself can
+be discrete or singular. Estimation of an atom under additive noise has a
+separate literature \cite{atomic}. Here each observation has finite support,
+so only a truncated moment sequence is available even at the population
+level. The use of a linear score and a pair of hard distributions is consistent
+with general functional-estimation duality \cite{polyanskiy}. The main
+calculation below gives explicit bounds for conditional low tails.
+
+\topic{Localization at an endpoint}
+Totik and Varga \cite[Theorem~2.1]{totik} construct polynomials with faster than any fixed power decay away from an endpoint. In their notation, take $a=0$ and $\psi(u)=u^\beta$ with $0<\beta<1$. The polynomials equal one at zero and admit a bound of the form $C\exp(-c(d\sqrt y)^\beta)$ on $[0,1]$ for degree $d$. Thus the scale $d^{-2}$ and the possibility of handling many fixed powers with one polynomial have direct precedents. Our explicit product is nonnegative on $[0,1]$. Its statistical use depends on converting it into a count score, bounding the frequency of small positive counts and matching the resulting risk with a pair of mixtures.
+
+\topic{Finite-horizon prediction}
+If a task succeeds on a single independent attempt with probability $p$, its
+probability of success in $N$ attempts is $1-(1-p)^N$. Averaged over tasks
+this is the quantity often called pass@$N$. Singh and Singh
+\cite[Theorem 1]{singh} study its identification from a fixed number of
+attempts through the truncated Hausdorff moment problem. For unrestricted mixtures, the worst diameter for an exact count law equals twice the best uniform error in approximating a power by a polynomial, as developed in \cite{extra}. Zhang, Wen and
+Chen \cite[Theorem 4]{zhang} derive the scale
+$\min(K^2,K\log n)$ for estimation of this finite-horizon functional over
+unrestricted mixtures. Their population risk bounds have exponential
+dependence on the ratio of that scale to the prediction horizon.
+
+The occupancy functional is the limit as $N\to\infty$. This limit is
+discontinuous at the level of the integrand at zero. The same effective
+scale appears in our risk calculation, but taking the infinite-horizon
+limit of unrestricted risk bounds leaves constant error. Even using their
+finite-horizon upper bound at $N$ of order the effective scale gives only
+a constant bound, whereas under \eqref{eq:tail} the discrepancy between
+occupancy and the finite-horizon target is at most a constant times
+$C N^{-\alpha}$. The product in Lemma~\ref{lem:local} targets the endpoint
+directly. Its scores vanish above a low count cutoff, which permits a
+variance bound using the same tail restriction as the bias bound.

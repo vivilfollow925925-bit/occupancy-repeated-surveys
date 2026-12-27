@@ -1,0 +1,108 @@
+\section{What can a zero history tell us?}\label{sec:model}
+
+A bird may be absent from a surveyed site, or it may go undetected on every
+visit. With one visit, the proportion of detections estimates the product of
+occupancy and the mean detection probability at occupied sites. Further visits
+reveal higher moments. The question is how quickly this information constrains
+the fraction of sites that are occupied when detection probabilities can be
+arbitrarily close to zero.
+
+\subsection{Sites, visits and the estimand}
+
+At a randomly selected site let $Z\in\{0,1\}$ indicate occupancy during a
+closed survey period, and let $P\in[0,1]$ denote the probability of detection
+on one visit. We assume no false positives and strictly positive detectability
+at occupied sites, so $Z=\one\{P>0\}$ almost surely. Write
+\[
+ \psi=\PP(Z=1),\qquad
+ \mu=\mathcal L(P)=(1-\psi)\delta_0+\nu,\qquad
+ \nu((0,1])=\psi,\quad \nu(\{0\})=0 .
+\]
+When $\psi>0$, $F=\nu/\psi$ is the conditional distribution of $P$ given
+occupancy. We place all restrictions directly on $\nu$ so they apply also when
+$\psi=0$. Both atoms and continuous components are allowed.
+
+Given $P=p$, the $K\ge1$ visit indicators are independent Bernoulli variables
+with common success probability $p$. Write $J$ for their sum and
+$q_j=\PP(J=j)$ for $0\le j\le K$. An ordered record with $j$ detections has
+probability $q_j/\binom K j$. Consequently counts can reproduce the full
+experiment by uniformly permuting the successes within a site. We observe
+$n\ge1$ independent sites with the same law, including sites with no
+detections. Our target is the superpopulation probability $\psi$.
+
+A positive count implies occupancy. For $q_0>0$, the fraction of occupied
+sites among those with a zero history is therefore
+\begin{equation}\label{eq:conditional}
+ \PP(Z=1\mid J=0)=\frac{\psi-(1-q_0)}{q_0}.
+\end{equation}
+With a known count law, an interval for $\psi$ transforms directly by
+\eqref{eq:conditional}. In a finite survey one must also account for uncertainty
+in $q_0$. This conditional probability concerns a random site in the zero
+group. It need not describe any particular site once further site information
+is available.
+
+\topic{Observable moments}
+For $1\le j\le K$,
+\begin{equation}\label{eq:moments}
+ m_j=\int p^j\,d\nu(p)=\frac{\EE\binom J j}{\binom K j},
+ \qquad
+ \EE z^J=1+\sum_{j=1}^K\binom K j m_j(z-1)^j.
+\end{equation}
+The first identity follows by counting subsets of successful visits. The
+second follows by expanding $(1+p(z-1))^K$. Thus two models give exactly the
+same ordered-record law if and only if their vectors
+$m=(m_1,\ldots,m_K)$ agree. In particular, if $f$ is a polynomial of degree
+at most $K$ with $f(0)=0$, then $\int f\,d\nu$ is determined by the data law.
+The unknown $\psi$ is the mass of $\nu$, which would require the constant
+function on $(0,1]$ with value zero at $0$.
+
+\topic{Limits of the observation model}
+Allowing occupied sites with $P=0$ would let the analyst divide the mass at
+zero arbitrarily between absences and undetectable presences in the unrestricted
+model. Allowing perfectly dependent visits creates a different obstruction.
+If all visits repeat a single Bernoulli draw, the entire record identifies only
+$m_1$, even if each visit has the correct marginal probability. Both examples
+violate assumptions used below.
+
+\subsection{Two ways to limit low detectability}
+
+For the risk analysis we first consider the power envelope, with $\alpha>0$
+and $C\ge1$,
+\begin{equation}\label{eq:tail}
+ \nu((0,t])\le \psi\,\min\{1,Ct^\alpha\},\qquad 0<t\le1 .
+\end{equation}
+More generally let $G:(0,\infty)\to[0,1]$ be nondecreasing with $G(t)=1$
+for $t\ge1$. Let $\tailclass(G)$ contain all $\mu$ satisfying
+$\nu((0,t])\le\psi G(t)$ for every $t>0$. We will impose a doubling condition
+on $G$ in the risk theorem. It does not require a density for $F$ or a limit
+of $F((0,t])/G(t)$ as $t\downarrow0$.
+
+An alternative specification uses just one threshold,
+\begin{equation}\label{eq:soft}
+ \nu((0,a))\le\eta\psi,\qquad 0<a<1,\quad 0\le\eta<1 .
+\end{equation}
+The threshold point $a$ belongs to the high-detection group. The fraction
+$\eta$ refers to occupied sites. This distinction matters when occupancy is
+small. We call $\eta=0$ a hard threshold and refer to \eqref{eq:soft} as the
+soft threshold when $\eta>0$. Neither specification can in general be
+calibrated from the $K$ moments alone. We treat them as sensitivity
+assumptions.
+
+For a class $\mathcal M$ let $\mathcal I_{\mathcal M}(m)$ be the set of
+occupancies attainable at a given moment vector. Its worst identification
+diameter is
+\[
+ W_K(\mathcal M)=
+ \sup_{\mu_1,\mu_2\in\mathcal M\,:\,m(\mu_1)=m(\mu_2)}
+ \abs{\psi(\mu_1)-\psi(\mu_2)} .
+\]
+The supremum ranges over all count laws compatible with the class. It
+describes ambiguity remaining with an exactly known law. Finite-sample risk
+also reflects the difficulty of distinguishing nearby laws.
+
+Section~\ref{sec:risk} derives risk bounds and the diameter under a doubling
+envelope. Section~\ref{sec:forecast} treats prediction at every longer horizon.
+Section~\ref{sec:ident} gives the exact threshold results, including
+the conditions for a fixed count law. Section~\ref{sec:example} treats the
+three-visit data, and Section~\ref{sec:checks} describes reproducibility and
+scope. All logarithms are natural unless a base is indicated.

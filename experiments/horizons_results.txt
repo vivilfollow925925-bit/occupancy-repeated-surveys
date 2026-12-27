@@ -1,0 +1,2 @@
+Exact rational waiting-time checks: 630
+Floating-point count and filter checks: 1560

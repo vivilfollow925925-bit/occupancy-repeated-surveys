@@ -1,0 +1,9 @@
+Single-power rational kernel identities 486
+Matched pairs 50 with maximum count residual below 1e-11
+Finite-sample total variation checks 9
+Rational soft-threshold witnesses 4
+Largest witness occupancy 0.3632668827
+Adaptive product rational identities 510
+Polynomial grid and node checks 10500
+Unsafe upper tuning counterexample verified
+Outward-rounded binomial endpoints 6

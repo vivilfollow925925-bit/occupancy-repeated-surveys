@@ -1,0 +1,18 @@
+\subsection{Study design under a fixed budget}\label{sec:design}
+
+\begin{cor}[A balanced budget]\label{cor:design}
+Suppose every visit costs one unit, all sites receive the same number $K$ of visits and the total budget is $M$. For fixed $C\ge1,\alpha>0$ and either loss in Theorem~\ref{thm:risk}, as $M\to\infty$,
+\[
+ \inf_{nK\le M}\risk_s(n,K,G)
+ \asymp_{\alpha,C} (M\log M)^{-\alpha/(2\alpha+1)},\qquad
+ G(t)=\min(1,Ct^\alpha).
+\]
+A choice attaining this order has
+$K\asymp M^{1/(2\alpha+1)}(\log M)^{-2\alpha/(2\alpha+1)}$
+and $n=\lfloor M/K\rfloor$.
+\end{cor}
+\begin{proof}
+Denote the displayed scale for $K$ by $K_*$. Rounding $K_*$ up and using the rest of the budget for sites gives $\log n\asymp_\alpha\log M$ and $K/\log n\to\infty$ for large $M$. Both terms in \eqref{eq:powerrisk} are of the stated order. Conversely, $K\ge K_*$ implies $n^{-1/2}\ge\sqrt{K_*/M}$. If $K<K_*$, then $H\le K_*\log(\econst M)$ and the second term gives the lower bound.
+\end{proof}
+
+The score can adapt to an unknown tail at fixed $n,K$. The allocation in this corollary uses the tail exponent. We have imposed a balanced design with equal costs. Unequal or sequential allocations may change the comparison.

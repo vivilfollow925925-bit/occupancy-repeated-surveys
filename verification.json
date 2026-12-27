@@ -1,0 +1,148 @@
+{
+  "version": "Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)",
+  "mathlib": "20c73142afa995ac9c8fb80a9bb585a55ca38308",
+  "result": "PASS. 1 modules, 27 distinct declarations audited.",
+  "files": [
+    {
+      "file": "lean/Occupancy.lean",
+      "sha256": "f3ba57fe9bfe72acec6909981fe670c5622d7ed1c060dfe23022591eb1b13109",
+      "axiom_reports": {
+        "Occupancy.cubic_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.cubic_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.cubic_high": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.cubic_low": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.trial_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.sum_cubic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.upper_cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.soft_interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.strict_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.hard_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.hard_mix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.hard_between": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.two_nodes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.endpoint_values": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.sharp_hard": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.soft_endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.feasible_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.sharp_capped": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.singleton": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.ratio_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.balance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.global_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.global_hard_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.overlap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.two_point_risk": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Occupancy.rare_fraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}
